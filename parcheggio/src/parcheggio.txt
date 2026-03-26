@@ -1,0 +1,22 @@
+Gestione di un parcheggio 🚗
+
+Descrizione:
+Simulare la gestione di un parcheggio con 5 posti e 10 auto che cercano di accedervi in concorrenza.
+
+Il parcheggio deve tenere traccia di quanti posti sono disponibili in ogni momento e
+permettere l’entrata di una macchina.
+Ogni auto ha il seguente comportamento:
+- Guida per un tempo random tra i 2 e i 5 secondi (simulabile con Thread.sleep(randomValue))
+
+Tenta di accedere al parcheggio:
+
+Se riesce ad accedere al parcheggio
+        ci rimane per un tempo randomico tra 3 e 8 secondi
+
+Se non riesce ad accedere al parcheggio
+        rimane in attesa fino a che un’altra auto libererà un posto.
+
+
+
+AUTO = thread
+PARCHEGGIO = risorsa comune / monitor

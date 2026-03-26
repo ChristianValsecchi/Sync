@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Sincronizzazione.iml" filepath="$PROJECT_DIR$/Sincronizzazione.iml" />
+      <module fileurl="file://$PROJECT_DIR$/parcheggio/parcheggio.iml" filepath="$PROJECT_DIR$/parcheggio/parcheggio.iml" />
+    </modules>
+  </component>
+</project>
