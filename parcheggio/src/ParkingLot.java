@@ -9,7 +9,7 @@ public class ParkingLot {
 
     public synchronized void enter(Voiture voiture) throws InterruptedException {
         while (freeLots == 0) {
-            System.out.println("La voiture " + voiture.getName() + "est en train d'attendre. Places libres: " + freeLots);
+            System.out.println("La voiture " + voiture.getName() + "est en train d'attendre. Places occupées.");
             wait();
         }
 
@@ -17,6 +17,12 @@ public class ParkingLot {
         freeLots--;
         notifyAll();
 
+    }
+
+    public synchronized void exit(Voiture voiture) throws InterruptedException {
+        freeLots++;
+        System.out.println("La voiture " + voiture.getName() + "a exitée dans le place. Places libres: " + freeLots);
+        notifyAll();
     }
 
 }

@@ -4,7 +4,8 @@ public class Voiture extends Thread {
     private Random rnd;
     private ParkingLot parking;
 
-    public Voiture (ParkingLot parking) {
+    public Voiture (String name, ParkingLot parking) {
+        super(name);
         this.rnd = new Random();
         this.parking = parking;
     }
@@ -20,10 +21,10 @@ public class Voiture extends Thread {
             // se entra parcheggia
             sleep(3000+rnd.nextInt(5000)); //5000 pk min 3sec, max 8sec
             //esce
-
+            parking.exit(this);
 
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            interrupt();
         }
     }
 }
