@@ -7,21 +7,21 @@ public class ParkingLot {
         this.freeLots = CAPACITY;
     }
 
-    public synchronized void enter(Voiture voiture) throws InterruptedException {
-        while (freeLots == 0) {
-            System.out.println("La voiture " + voiture.getName() + "est en train d'attendre. Places occupées.");
+    public synchronized void enter(Vehicle vehicle) throws InterruptedException {
+        while (freeLots < vehicle.getType().getVehicleLength()) {
+            System.out.println("Vehicle " + vehicle.getName() + " is waiting. All lots are occupied.");
             wait();
         }
 
-        System.out.println("La voiture " + voiture.getName() + "a entrée dans le place. Places libres: " + freeLots);
-        freeLots--;
+        System.out.println("Vehicle " + vehicle.getName() + " has parked. Free lots: " + freeLots);
+        freeLots -= vehicle.getType().getVehicleLength();
         notifyAll();
 
     }
 
-    public synchronized void exit(Voiture voiture) throws InterruptedException {
-        freeLots++;
-        System.out.println("La voiture " + voiture.getName() + "a exitée dans le place. Places libres: " + freeLots);
+    public synchronized void exit(Vehicle vehicle) throws InterruptedException {
+        freeLots += vehicle.getType().getVehicleLength();
+        System.out.println("Vehicle " + vehicle.getName() + " has exited. Free lots: " + freeLots);
         notifyAll();
     }
 
